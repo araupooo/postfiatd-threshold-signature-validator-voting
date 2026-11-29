@@ -1,0 +1,37 @@
+RFC 9591 Appendix E.1 — FROST(Ed25519, SHA-512) test vectors
+source: evidence/rfc9591.txt (fetched from rfc-editor.org)
+vectors: src/testvectors_ed25519.json
+ciphersuite: FROST(Ed25519, SHA-512), contextString FROST-ED25519-SHA512-v1
+
+config: MAX=3 MIN=2 signers=[1, 3] message=b'test'
+
+PASS 1. group_public_key == ScalarBaseMult(group_secret_key)
+PASS 2. share P1 == f(1)
+PASS 2. share P2 == f(2)
+PASS 2. share P3 == f(3)
+PASS 3. vss_verify(P1 share)
+PASS 3. vss_verify(P2 share)
+PASS 3. vss_verify(P3 share)
+PASS 4. P1 hiding_nonce == H3(randomness || share)
+PASS 4. P1 binding_nonce == H3(randomness || share)
+PASS 5. P1 hiding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 5. P1 binding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 4. P3 hiding_nonce == H3(randomness || share)
+PASS 4. P3 binding_nonce == H3(randomness || share)
+PASS 5. P3 hiding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 5. P3 binding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 6. P1 binding_factor_input reconstruction
+PASS 7. P1 binding_factor == H1(input)
+PASS 6. P3 binding_factor_input reconstruction
+PASS 7. P3 binding_factor == H1(input)
+PASS 8. P1 sig_share == sign(...)
+PASS 8. P1 verify_signature_share
+PASS 8. P3 sig_share == sign(...)
+PASS 8. P3 verify_signature_share
+PASS 9. aggregate signature == RFC vector `sig` — sig=36282629c383bb820a88b71cae937d41f2f2adfcc3d02e55507e2fb9e2dd3cbebd9d2b0844e49ae0f3fa935161e1419aab7b47d21a37ebeae1f17d4987b3160b
+PASS 10. frost.verify (RFC 9591 sec 6.1, cofactored [8] check)
+PASS 10. frost.prime_order_verify (App. B, plain equation)
+PASS 10. ed25519_verify.py (independent RFC 8032 verify, no shared code)
+
+RESULT: 27/27 checks passed
+VERDICT: RFC TEST VECTORS VERIFIED
