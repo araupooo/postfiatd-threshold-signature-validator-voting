@@ -1,0 +1,184 @@
+=== Track C harness — full reproduction ===
+pack: .
+python: Python 3.12.3
+
+--- 1. extract RFC 9591 Appendix E.1 test vectors ---
+source: ./evidence/rfc9591.txt
+SHA-256(rfc9591.txt) = fd8366795c833348d552e6a4141e8bf413310940fd50af484283207716d1a6a7
+wrote:  ./src/testvectors_ed25519.json (30 fields)
+SHA-256(testvectors_ed25519.json) = adc85da6388ac5226d1335fe0b564666485c14292a82231ec3738ac644ff4486
+
+--- 2. verify implementation against RFC test vectors ---
+RFC 9591 Appendix E.1 — FROST(Ed25519, SHA-512) test vectors
+source: evidence/rfc9591.txt (fetched from rfc-editor.org)
+vectors: src/testvectors_ed25519.json
+ciphersuite: FROST(Ed25519, SHA-512), contextString FROST-ED25519-SHA512-v1
+
+config: MAX=3 MIN=2 signers=[1, 3] message=b'test'
+
+PASS 1. group_public_key == ScalarBaseMult(group_secret_key)
+PASS 2. share P1 == f(1)
+PASS 2. share P2 == f(2)
+PASS 2. share P3 == f(3)
+PASS 3. vss_verify(P1 share)
+PASS 3. vss_verify(P2 share)
+PASS 3. vss_verify(P3 share)
+PASS 4. P1 hiding_nonce == H3(randomness || share)
+PASS 4. P1 binding_nonce == H3(randomness || share)
+PASS 5. P1 hiding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 5. P1 binding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 4. P3 hiding_nonce == H3(randomness || share)
+PASS 4. P3 binding_nonce == H3(randomness || share)
+PASS 5. P3 hiding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 5. P3 binding_nonce_commitment == ScalarBaseMult(nonce)
+PASS 6. P1 binding_factor_input reconstruction
+PASS 7. P1 binding_factor == H1(input)
+PASS 6. P3 binding_factor_input reconstruction
+PASS 7. P3 binding_factor == H1(input)
+PASS 8. P1 sig_share == sign(...)
+PASS 8. P1 verify_signature_share
+PASS 8. P3 sig_share == sign(...)
+PASS 8. P3 verify_signature_share
+PASS 9. aggregate signature == RFC vector `sig` — sig=36282629c383bb820a88b71cae937d41f2f2adfcc3d02e55507e2fb9e2dd3cbebd9d2b0844e49ae0f3fa935161e1419aab7b47d21a37ebeae1f17d4987b3160b
+PASS 10. frost.verify (RFC 9591 sec 6.1, cofactored [8] check)
+PASS 10. frost.prime_order_verify (App. B, plain equation)
+PASS 10. ed25519_verify.py (independent RFC 8032 verify, no shared code)
+
+RESULT: 27/27 checks passed
+VERDICT: RFC TEST VECTORS VERIFIED
+SHA-256(testvectors.log) = 1d26d6b66ee13e8bad6a3e83117c506c37c53709c5b84149414eeca4baa2d529
+SHA-256(testvectors_ed25519.json) = adc85da6388ac5226d1335fe0b564666485c14292a82231ec3738ac644ff4486
+SHA-256(rfc9591.txt) = fd8366795c833348d552e6a4141e8bf413310940fd50af484283207716d1a6a7
+
+--- 3. benchmark (N=100 per config) ---
+FROST(Ed25519, SHA-512) benchmark — 2-of-3
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+python: 3.12.3
+iterations: 100 (full two-round signings + verifications)
+keys: ephemeral lab fixtures, fresh per run
+
+  signing latency (ms): mean=65.345 median=64.795 min=62.787 max=90.137 stdev=2.876 (n=100)
+  verification latency (ms): mean=5.357 median=5.336 min=5.297 max=5.889 stdev=0.085 (n=100)
+  signing throughput: 15.30 signatures/sec
+  total signing time: 6.535 s
+
+group_public_key: 4bccf1677288790abefdffef268bbd078eb7b37f0887747151baa74c958e7daa
+sample aggregate signature: c32a22b590880ce47fe4a98a660ceff6ee47ffbcd847e86ccae58ca7a0e699fbfa302d3296fbc6547cafc28523238f99defc8ec659878458176ad313b27b080f
+SHA-256(bench-2of3.log) = 874b9413a7c4f8ad02691361326ef10b24f8f871f8d7bf999a39bac442996bbf
+FROST(Ed25519, SHA-512) benchmark — 3-of-5
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+python: 3.12.3
+iterations: 100 (full two-round signings + verifications)
+keys: ephemeral lab fixtures, fresh per run
+
+  signing latency (ms): mean=117.334 median=115.185 min=111.846 max=181.547 stdev=8.629 (n=100)
+  verification latency (ms): mean=5.427 median=5.391 min=5.301 max=7.153 stdev=0.194 (n=100)
+  signing throughput: 8.52 signatures/sec
+  total signing time: 11.733 s
+
+group_public_key: 317425e8e773986263664d41e7f970b364bafe091b5375d3cbb456de0f17eecd
+sample aggregate signature: c07eecb95efb3d8ca39476be3bba7102b04dc9920975e2a48583d9f6acbb197c3fac35a3bf59fcbd6f1c85ae7acc1f59d36b1938cb807f0c3ce065b6575f980e
+SHA-256(bench-3of5.log) = 07665fa28f414ffcd33e4ffb4b813bf88dc33e051679d35a75a1bfd7aec055e2
+FROST(Ed25519, SHA-512) benchmark — 5-of-7
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+python: 3.12.3
+iterations: 100 (full two-round signings + verifications)
+keys: ephemeral lab fixtures, fresh per run
+
+  signing latency (ms): mean=255.530 median=253.332 min=244.186 max=289.133 stdev=8.076 (n=100)
+  verification latency (ms): mean=5.396 median=5.334 min=5.266 max=6.953 stdev=0.202 (n=100)
+  signing throughput: 3.91 signatures/sec
+  total signing time: 25.553 s
+
+group_public_key: 47e5bf6ef0a7e71ed3d27c6702de33d0ebea3bae3ecf88df89a021063b5585ba
+sample aggregate signature: 5df344f92c1d5f58dcfd4559aca5b8c671a30e338327392880d866ade246574cb72ca46bea42fd736291e06bc52ca14f275249fa3f950c70d998a21b6bb17406
+SHA-256(bench-5of7.log) = dfea9214eeedd9ab11689af8734508238c59e983125f54bdf57f5697966c31cc
+
+bench summary: ./outputs/bench-summary.json
+SHA-256(bench-summary.json) = 6f5ed48193e843ce220942800426469d8a7008f0e94cfb72bcb906eb1fbb7ba0
+2-of-3: sign mean 65.345 ms / median 64.795 ms, verify mean 5.357 ms / median 5.336 ms, throughput 15.30 sig/s
+3-of-5: sign mean 117.334 ms / median 115.185 ms, verify mean 5.427 ms / median 5.391 ms, throughput 8.52 sig/s
+5-of-7: sign mean 255.530 ms / median 253.332 ms, verify mean 5.396 ms / median 5.334 ms, throughput 3.91 sig/s
+
+--- 4. failure drills ---
+FROST(Ed25519, SHA-512) failure drills
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+keys: ephemeral lab fixtures, fresh per run (trusted-dealer keygen, RFC 9591 Appendix C)
+
+--- Drill A: key-share loss ---
+PASS A2. signing with 1 of 2 shares is REFUSED — below threshold: 1 signer(s) supplied, threshold is 2
+PASS A2. forced 1-share aggregate does NOT verify
+PASS A2. signing with 2 of 2 shares SUCCEEDS and verifies — sig=7fa454065a85f0832c5a4c8dff337bb77ddee5a16c2bd684f0dee2fe8b23b65282b935dbbfe8e82b5244da0dfb8040e5c04ba8dfbb72f72bfc4e8db2f6e74a00
+PASS A3. signing with 2 of 3 shares is REFUSED — below threshold: 2 signer(s) supplied, threshold is 3
+PASS A3. forced 2-share aggregate does NOT verify
+PASS A3. signing with 3 of 3 shares SUCCEEDS and verifies — sig=ac5a313ee8836b2f476785bbc61ea8fcea919e323f0deb7db29dc6be8186362ae20519f562c734a1692c0f1aba4d2e0722114f0b6ea24f1bbf7861807355150a
+
+--- Drill B: compromised share ---
+PASS B1-2. corrupted nonce commitment of P1 DETECTED at aggregation (commitment check) — commitment check failed: participant 1 commitment does not match round-one commitment
+PASS B2-2. corrupted signature share of P2 DETECTED (per-share verification) — verify_signature_share=False for P2
+PASS B2-2. aggregate built from corrupted share does NOT verify
+PASS B1-3. corrupted nonce commitment of P1 DETECTED at aggregation (commitment check) — commitment check failed: participant 1 commitment does not match round-one commitment
+PASS B2-3. corrupted signature share of P3 DETECTED (per-share verification) — verify_signature_share=False for P3
+PASS B2-3. aggregate built from corrupted share does NOT verify
+
+--- Drill C: below-threshold attempt (expected failure) ---
+  [record] below-threshold signing attempt (1 of 2 shares): EXPECTED FAILURE: below threshold: 1 signer(s) supplied, threshold is 2
+PASS C2. below-threshold attempt recorded as EXPECTED FAILURE
+  [record] below-threshold signing attempt (2 of 3 shares): EXPECTED FAILURE: below threshold: 2 signer(s) supplied, threshold is 3
+PASS C3. below-threshold attempt recorded as EXPECTED FAILURE
+
+RESULT: 14/14 drills passed
+VERDICT: ALL DRILLS PASS
+SHA-256(drills.log) = ba120823aa557251c6fe0facacff86e68d9505b5f2694eb709dda0a25581269a
+
+--- 5. regenerate outputs/SHA256SUMS (per-outputs manifest) ---
+874b9413a7c4f8ad02691361326ef10b24f8f871f8d7bf999a39bac442996bbf  bench-2of3.log
+07665fa28f414ffcd33e4ffb4b813bf88dc33e051679d35a75a1bfd7aec055e2  bench-3of5.log
+dfea9214eeedd9ab11689af8734508238c59e983125f54bdf57f5697966c31cc  bench-5of7.log
+1d26d6b66ee13e8bad6a3e83117c506c37c53709c5b84149414eeca4baa2d529  testvectors.log
+ba120823aa557251c6fe0facacff86e68d9505b5f2694eb709dda0a25581269a  drills.log
+6f5ed48193e843ce220942800426469d8a7008f0e94cfb72bcb906eb1fbb7ba0  bench-summary.json
+556bb64e27424af5aefc87a390293805b5660173eeca07f32981df0f275ae37b  bench-2of3.log.sha256
+386562748fdc67c2986dca34450b2b2f3e7005ec3c34de127ae30996a726fc6e  bench-3of5.log.sha256
+71f2f1e1a9445ff1aa6058be8df015ecda5890e0a1f54e5253f73d6c0276bd24  bench-5of7.log.sha256
+bef7df65c21b25a40a0cecfdb9683d3fe3bef74a88503c6712c8aeaddadc65cb  testvectors.log.sha256
+1eacae384b3eccd8c5eda128277afeb2c7e76ed083b59ca0b912b916eae6416b  drills.log.sha256
+98195e04823bec156a83b7c21b3d74b73ad75c3f5835ec270ecda19ee7e7b570  bench-summary.json.sha256
+
+--- 6. verify digests (root manifest + per-outputs manifest) ---
+--- root manifest ---
+./.github/workflows/verify.yml: OK
+./LICENSE: OK
+./README.md: OK
+./docs/claim-index.md: OK
+./docs/migration-guide.md: OK
+./docs/scheme-comparison.md: OK
+./docs/source-map.md: OK
+./outputs/testvectors.log: OK
+./scripts/extract_vectors.py: OK
+./scripts/make_manifest.sh: OK
+./scripts/run_all.sh: OK
+./scripts/verify_digests.sh: OK
+./src/README.md: OK
+./src/bench.py: OK
+./src/drills.py: OK
+./src/ed25519_verify.py: OK
+./src/frost.py: OK
+./src/test_vectors.py: OK
+./src/testvectors_ed25519.json: OK
+--- per-outputs manifest ---
+bench-2of3.log: OK
+bench-3of5.log: OK
+bench-3of5.log: OK
+bench-5of7.log: OK
+testvectors.log: OK
+drills.log: OK
+bench-summary.json: OK
+bench-2of3.log.sha256: OK
+bench-3of5.log.sha256: OK
+bench-5of7.log.sha256: OK
+testvectors.log.sha256: OK
+drills.log.sha256: OK
+bench-summary.json.sha256: OK
+
+=== run_all.sh: ALL STEPS PASSED ===
