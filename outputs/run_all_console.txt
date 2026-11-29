@@ -169,7 +169,6 @@ bef7df65c21b25a40a0cecfdb9683d3fe3bef74a88503c6712c8aeaddadc65cb  testvectors.lo
 --- per-outputs manifest ---
 bench-2of3.log: OK
 bench-3of5.log: OK
-bench-3of5.log: OK
 bench-5of7.log: OK
 testvectors.log: OK
 drills.log: OK
