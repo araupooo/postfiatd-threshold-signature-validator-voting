@@ -1,0 +1,28 @@
+FROST(Ed25519, SHA-512) failure drills
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+keys: ephemeral lab fixtures, fresh per run (trusted-dealer keygen, RFC 9591 Appendix C)
+
+--- Drill A: key-share loss ---
+PASS A2. signing with 1 of 2 shares is REFUSED — below threshold: 1 signer(s) supplied, threshold is 2
+PASS A2. forced 1-share aggregate does NOT verify
+PASS A2. signing with 2 of 2 shares SUCCEEDS and verifies — sig=7fa454065a85f0832c5a4c8dff337bb77ddee5a16c2bd684f0dee2fe8b23b65282b935dbbfe8e82b5244da0dfb8040e5c04ba8dfbb72f72bfc4e8db2f6e74a00
+PASS A3. signing with 2 of 3 shares is REFUSED — below threshold: 2 signer(s) supplied, threshold is 3
+PASS A3. forced 2-share aggregate does NOT verify
+PASS A3. signing with 3 of 3 shares SUCCEEDS and verifies — sig=ac5a313ee8836b2f476785bbc61ea8fcea919e323f0deb7db29dc6be8186362ae20519f562c734a1692c0f1aba4d2e0722114f0b6ea24f1bbf7861807355150a
+
+--- Drill B: compromised share ---
+PASS B1-2. corrupted nonce commitment of P1 DETECTED at aggregation (commitment check) — commitment check failed: participant 1 commitment does not match round-one commitment
+PASS B2-2. corrupted signature share of P2 DETECTED (per-share verification) — verify_signature_share=False for P2
+PASS B2-2. aggregate built from corrupted share does NOT verify
+PASS B1-3. corrupted nonce commitment of P1 DETECTED at aggregation (commitment check) — commitment check failed: participant 1 commitment does not match round-one commitment
+PASS B2-3. corrupted signature share of P3 DETECTED (per-share verification) — verify_signature_share=False for P3
+PASS B2-3. aggregate built from corrupted share does NOT verify
+
+--- Drill C: below-threshold attempt (expected failure) ---
+  [record] below-threshold signing attempt (1 of 2 shares): EXPECTED FAILURE: below threshold: 1 signer(s) supplied, threshold is 2
+PASS C2. below-threshold attempt recorded as EXPECTED FAILURE
+  [record] below-threshold signing attempt (2 of 3 shares): EXPECTED FAILURE: below threshold: 2 signer(s) supplied, threshold is 3
+PASS C3. below-threshold attempt recorded as EXPECTED FAILURE
+
+RESULT: 14/14 drills passed
+VERDICT: ALL DRILLS PASS
