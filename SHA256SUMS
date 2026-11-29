@@ -1,7 +1,7 @@
 d2d55bc10b632a3eddd11eeeefb8b84ba54cd6de6ba5374f6b0fbc9e83421c0c  ./.github/workflows/verify.yml
 b8c0259555d9fba8cf086e276023fc5f8f6c8312583c7f5177b81fca0f4a17ec  ./LICENSE
 235cb8143978a5bc8e6821590257d519b3d9301c1785b340cbf4998f5d3b5e9f  ./README.md
-2216e719d6b57ba6abbc47260637c604188923c7a916c64f1cde61529386d9fa  ./docs/claim-index.md
+2413318ce102fc4f893c04ea185d455ee9340cdaa0b0b257fe9fadd70fe5830c  ./docs/claim-index.md
 0762c4ce779a74b866a15ba95e8a3948ed3cdf7862d4a85ec98df53343e910e6  ./docs/migration-guide.md
 3e48a6f5982b048b6fdd8dcf548c4f7a56aefb189108e9d897978972f8eaae57  ./docs/scheme-comparison.md
 b8916a6783b8f1b19ddbe22c3a0514eb0964a4a50a2bc98c905210ddddf7a0d1  ./docs/source-map.md
