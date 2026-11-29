@@ -1,0 +1,13 @@
+FROST(Ed25519, SHA-512) benchmark — 3-of-5
+reference: RFC 9591 (June 2024, IRTF/CFRG)
+python: 3.12.3
+iterations: 100 (full two-round signings + verifications)
+keys: ephemeral lab fixtures, fresh per run
+
+  signing latency (ms): mean=117.334 median=115.185 min=111.846 max=181.547 stdev=8.629 (n=100)
+  verification latency (ms): mean=5.427 median=5.391 min=5.301 max=7.153 stdev=0.194 (n=100)
+  signing throughput: 8.52 signatures/sec
+  total signing time: 11.733 s
+
+group_public_key: 317425e8e773986263664d41e7f970b364bafe091b5375d3cbb456de0f17eecd
+sample aggregate signature: c07eecb95efb3d8ca39476be3bba7102b04dc9920975e2a48583d9f6acbb197c3fac35a3bf59fcbd6f1c85ae7acc1f59d36b1938cb807f0c3ce065b6575f980e
