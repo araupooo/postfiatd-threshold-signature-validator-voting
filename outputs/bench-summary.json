@@ -1,0 +1,87 @@
+{
+  "ciphersuite": "FROST(Ed25519, SHA-512)",
+  "reference": "RFC 9591, June 2024, IRTF/CFRG",
+  "python": "3.12.3",
+  "iterations_per_config": 100,
+  "note": "All keys are ephemeral lab fixtures generated fresh per run (trusted-dealer keygen, RFC 9591 Appendix C).",
+  "results": [
+    {
+      "config": "2-of-3",
+      "threshold": 2,
+      "participants": 3,
+      "iterations": 100,
+      "signing_latency": {
+        "n": 100,
+        "mean_ms": 65.34530978996372,
+        "median_ms": 64.79516599983981,
+        "min_ms": 62.78696699973807,
+        "max_ms": 90.13681199940038,
+        "stdev_ms": 2.8755604754217194
+      },
+      "verification_latency": {
+        "n": 100,
+        "mean_ms": 5.357027790005304,
+        "median_ms": 5.336127000191482,
+        "min_ms": 5.296642000757856,
+        "max_ms": 5.8887629993478185,
+        "stdev_ms": 0.08549292561682117
+      },
+      "signing_throughput_sigs_per_sec": 15.303317150293598,
+      "total_signing_time_s": 6.534530978996372,
+      "aggregate_signature_hex": "c32a22b590880ce47fe4a98a660ceff6ee47ffbcd847e86ccae58ca7a0e699fbfa302d3296fbc6547cafc28523238f99defc8ec659878458176ad313b27b080f",
+      "group_public_key_hex": "4bccf1677288790abefdffef268bbd078eb7b37f0887747151baa74c958e7daa"
+    },
+    {
+      "config": "3-of-5",
+      "threshold": 3,
+      "participants": 5,
+      "iterations": 100,
+      "signing_latency": {
+        "n": 100,
+        "mean_ms": 117.33381276995715,
+        "median_ms": 115.18507099981434,
+        "min_ms": 111.84589699951175,
+        "max_ms": 181.54723800034844,
+        "stdev_ms": 8.629215773264882
+      },
+      "verification_latency": {
+        "n": 100,
+        "mean_ms": 5.426816309991409,
+        "median_ms": 5.390573499880702,
+        "min_ms": 5.301228999996965,
+        "max_ms": 7.152782999582996,
+        "stdev_ms": 0.1937854756064064
+      },
+      "signing_throughput_sigs_per_sec": 8.522692448088979,
+      "total_signing_time_s": 11.733381276995715,
+      "aggregate_signature_hex": "c07eecb95efb3d8ca39476be3bba7102b04dc9920975e2a48583d9f6acbb197c3fac35a3bf59fcbd6f1c85ae7acc1f59d36b1938cb807f0c3ce065b6575f980e",
+      "group_public_key_hex": "317425e8e773986263664d41e7f970b364bafe091b5375d3cbb456de0f17eecd"
+    },
+    {
+      "config": "5-of-7",
+      "threshold": 5,
+      "participants": 7,
+      "iterations": 100,
+      "signing_latency": {
+        "n": 100,
+        "mean_ms": 255.5304677099775,
+        "median_ms": 253.33223200004795,
+        "min_ms": 244.18579200028034,
+        "max_ms": 289.1326700000718,
+        "stdev_ms": 8.076246903962932
+      },
+      "verification_latency": {
+        "n": 100,
+        "mean_ms": 5.395930209988364,
+        "median_ms": 5.334423999556748,
+        "min_ms": 5.266416999802459,
+        "max_ms": 6.953232999876491,
+        "stdev_ms": 0.20212830791410502
+      },
+      "signing_throughput_sigs_per_sec": 3.913427658790896,
+      "total_signing_time_s": 25.553046770997753,
+      "aggregate_signature_hex": "5df344f92c1d5f58dcfd4559aca5b8c671a30e338327392880d866ade246574cb72ca46bea42fd736291e06bc52ca14f275249fa3f950c70d998a21b6bb17406",
+      "group_public_key_hex": "47e5bf6ef0a7e71ed3d27c6702de33d0ebea3bae3ecf88df89a021063b5585ba"
+    }
+  ]
+}
